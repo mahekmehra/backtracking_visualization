@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backtracking Visualization</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+    <div class="container mx-auto p-6 max-w-5xl">
+        <h1 class="text-3xl font-bold text-center mb-6">Backtracking Visualization: Rat in a Maze & N-Queens</h1>
+
+
+        <div id="tutorial-modal" class="modal">
+            <div class="modal-content">
+                <h2 class="text-2xl font-bold mb-4">Welcome to Backtracking Visualization!</h2>
+                <p class="mb-4">This tool visualizes backtracking algorithms for Rat in a Maze and N-Queens problems. Select a problem, choose a mode (auto or manual), adjust speed, and input the problem size. </p>
+                <button id="close-modal">Got it!</button>
+            </div>
+        </div>
+
+        <!-- Explanation Section -->
+        <div id="explanation" class="mb-6 p-4 rounded">
+            <h2 class="text-2xl font-semibold text-center">DSA Concept: Backtracking</h2>
+            <p class="text-lg">Backtracking is an algorithmic technique for solving problems incrementally by trying to build a solution piece by piece, removing those solutions that fail to satisfy the constraints of the problem at any point of time !!</p>
+            <h3 class="text-xl font-semibold mt-4">Rat in a Maze:</h3>
+            <ul class="list-disc pl-6 text-lg">
+                <li><strong>Problem:</strong> Find all paths for a rat to go from top-left to bottom-right in a maze, avoiding walls and without revisiting cells.</li>
+                <li><strong>Backtracking:</strong> Try moving in 4 directions (D, L, R, U), mark path, recurse, backtrack if dead end.</li>
+                <li><strong>Time Complexity:</strong> O(4^(n^2)) in worst case (exponential, as up to 4 choices per cell, n^2 cells).</li>
+                <li><strong>Space Complexity:</strong> O(n^2) for recursion stack and maze modification.</li>
+            </ul>
+            <h3 class="text-xl font-semibold mt-4">N-Queens:</h3>
+            <ul class="list-disc pl-6 text-lg">
+                <li><strong>Problem:</strong> Place N queens on an NxN chessboard such that no two queens attack each other.</li>
+                <li><strong>Backtracking:</strong> Try placing a queen in each column of the current row, check if safe (no attack in row, column, diagonals), recurse to next row, backtrack if not.</li>
+                <li><strong>Time Complexity:</strong> O(N!) in worst case (factorial, as N choices for first row, N-1 for second, etc.).</li>
+                <li><strong>Space Complexity:</strong> O(N) for recursion stack + O(N^2) for board.</li>
+            </ul>
+            <p class="text-lg mt-4">Visualization: Animate the backtracking process with a moving rat or placing queens. Choose auto (with delay) or manual mode (click "Next Step").</p>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls text-center mb-6">
+            <div class="mb-4">
+                <label for="problem-select" class="text-lg mr-2">Choose Problem:</label>
+                <select id="problem-select">
+                    <option value="rat">Rat in a Maze</option>
+                    <option value="queens">N-Queens</option>
+                </select>
+            </div>
+            <div class="mb-4">
+                <label for="mode-select" class="text-lg mr-2">Visualization Mode:</label>
+                <select id="mode-select">
+                    <option value="auto">Automatic</option>
+                    <option value="manual">Manual (click to step)</option>
+                </select>
+            </div>
+            <div class="mb-4">
+                <label for="speed-slider" class="text-lg mr-2">Animation Speed (ms):</label>
+                <input type="range" id="speed-slider" min="100" max="2000" value="500" class="w-64">
+                <span id="speed-value" class="ml-2 text-lg">500</span>
+            </div>
+            <div id="input-section" class="mb-4"></div>
+            <button id="start-btn">Start Visualization</button>
+            <button id="next-step-btn" class="hidden">Next Step</button>
+        </div>
+
+        <!-- Step Explanation -->
+        <div id="step-explanation" class="mb-6 p-4 rounded text-lg text-center font-semibold">
+            Step Explanation: Waiting to start...
+        </div>
+
+        <!-- Visualization Area -->
+        <div id="visualization" class="flex justify-center mb-6"></div>
+        <div id="results" class="text-center text-lg"></div>
+    </div>
+
+    <script type="module" src="src/main.js"></script>
+    <script>
+        // Modal control
+        const modal = document.getElementById('tutorial-modal');
+        const closeModal = document.getElementById('close-modal');
+        modal.style.display = 'flex';
+        closeModal.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+
+        // Update speed value display
+        const speedSlider = document.getElementById('speed-slider');
+        const speedValue = document.getElementById('speed-value');
+        speedSlider.addEventListener('input', () => {
+            speedValue.textContent = speedSlider.value;
+        });
+    </script>
+</body>
+</html>
